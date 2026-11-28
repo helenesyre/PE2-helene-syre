@@ -1,5 +1,11 @@
 import { LucideIcon } from "lucide-react";
 
+// Generic API response type
+export type ApiResponse<T, M = object> = {
+  data: T;
+  meta: M;
+};
+
 // Reusable types
 export type ImageData = {
   url?: string;
@@ -38,10 +44,7 @@ export type LoginResponseData = {
   venueManager: boolean;
 };
 
-export type LoginResponse = {
-  data: LoginResponseData;
-  meta: object;
-};
+export type LoginResponse = ApiResponse<LoginResponseData>;
 
 // Profile types
 export type ProfileCountData = {
@@ -59,10 +62,7 @@ export type ProfileResponseData = {
   _count: ProfileCountData;
 };
 
-export type ProfileResponse = {
-  data: ProfileResponseData;
-  meta: object;
-};
+export type ProfileResponse = ApiResponse<ProfileResponseData>;
 
 // Update profile types
 export type UpdateProfileRequest = {
@@ -72,10 +72,7 @@ export type UpdateProfileRequest = {
   venueManager?: boolean;
 };
 
-export type UpdateProfileResponse = {
-  data: ProfileResponseData;
-  meta: object;
-};
+export type UpdateProfileResponse = ApiResponse<ProfileResponseData>;
 
 // Navigation types
 export type NavLink = {
@@ -135,16 +132,10 @@ export type VenueResponseData = {
 };
 
 // All venues response type
-export type VenuesResponse = {
-  data: VenueResponseData[];
-  meta: PaginationMeta;
-};
+export type VenuesResponse = ApiResponse<VenueResponseData[], PaginationMeta>;
 
 // Single venue response type
-export type SingleVenueResponse = {
-  data: VenueResponseData;
-  meta: object;
-};
+export type SingleVenueResponse = ApiResponse<VenueResponseData>;
 
 export type CustomerResponseData = {
   name: string;
@@ -164,10 +155,10 @@ export type BookingsResponseData = {
   customer: CustomerResponseData;
 };
 
-export type BookingsResponse = {
-  data: BookingsResponseData[];
-  meta: PaginationMeta;
-};
+export type BookingsResponse = ApiResponse<
+  BookingsResponseData[],
+  PaginationMeta
+>;
 
 // Create venue
 export type ManageVenueRequest = {
@@ -193,10 +184,7 @@ export type ManageVenueResponseData = {
   location?: VenueLocation;
 };
 
-export type ManageVenueResponse = {
-  data: ManageVenueResponseData;
-  meta: object;
-};
+export type ManageVenueResponse = ApiResponse<ManageVenueResponseData>;
 
 // Profile bookings
 export type ProfileBookingResponseData = {
@@ -208,6 +196,11 @@ export type ProfileBookingResponseData = {
   created: string;
   venue: Omit<VenueResponseData, "bookings">;
 };
+
+export type ProfileBookingResponse = ApiResponse<
+  ProfileBookingResponseData[],
+  PaginationMeta
+>;
 
 // Create booking
 export type CreateBookingRequest = {
@@ -226,8 +219,4 @@ export type CreateBookingResponseData = {
   updated: string;
 };
 
-// Generic API response type
-export type ApiResponse<T> = {
-  data: T;
-  meta: object;
-};
+export type CreateBookingResponse = ApiResponse<CreateBookingResponseData>;

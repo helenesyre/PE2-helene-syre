@@ -11,6 +11,8 @@ import {
   ApiResponse,
   CreateBookingResponseData,
   CreateBookingRequest,
+  ProfileBookingResponse,
+  CreateBookingResponse,
 } from "./types";
 
 // Fetch user profile from the API
@@ -316,7 +318,7 @@ export function updateVenue({
 export function getBookingsByProfile(
   profileId: string,
   accessToken: string,
-): Promise<ApiResponse<ProfileBookingResponseData[]>> {
+): Promise<ProfileBookingResponse> {
   const reqUrl = new URL(
     process.env.NEXT_PUBLIC_BASE_API_URL +
       `holidaze/profiles/${profileId}/bookings`,
@@ -351,7 +353,7 @@ export function createBooking({
 }: {
   accessToken: string;
   data: CreateBookingRequest;
-}): Promise<ApiResponse<CreateBookingResponseData>> {
+}): Promise<CreateBookingResponse> {
   const reqUrl = new URL(
     process.env.NEXT_PUBLIC_BASE_API_URL + "holidaze/bookings",
   );
