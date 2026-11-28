@@ -7,7 +7,7 @@ import {
   VenueResponseData,
   CreateBookingRequest,
 } from "@/app/_lib/types";
-import { DateRange, DayPicker, getDefaultClassNames } from "@daypicker/react";
+import { DateRange, DayPicker } from "@daypicker/react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
@@ -65,8 +65,6 @@ export function CreateBookingForm({
       });
     },
   });
-
-  const defaultClassNames = getDefaultClassNames();
 
   return (
     <aside className="sticky top-10 self-start col-span-1 flex flex-col gap-6 p-6 w-fit h-fit bg-cloud-white-50 rounded-2xl">
