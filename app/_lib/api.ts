@@ -18,9 +18,10 @@ export function getProfile(
   profileName: string,
   accessToken: string,
 ): Promise<ProfileResponse> {
-  const apiUrl =
-    process.env.NEXT_PUBLIC_BASE_API_URL + "holidaze/profiles/" + profileName;
-  return fetch(apiUrl, {
+  const reqUrl = new URL(
+    process.env.NEXT_PUBLIC_BASE_API_URL + "holidaze/profiles/" + profileName,
+  );
+  return fetch(reqUrl.toString(), {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
@@ -189,9 +190,9 @@ export function deleteVenue({
 
 // Login
 export function postLogin(data: LoginRequest): Promise<LoginResponse> {
-  const apiUrl =
-    process.env.NEXT_PUBLIC_BASE_API_URL + "auth/login?_holidaze=true";
-  return fetch(apiUrl, {
+  const reqUrl = new URL(process.env.NEXT_PUBLIC_BASE_API_URL + "auth/login");
+  reqUrl.searchParams.set("_holidaze", "true");
+  return fetch(reqUrl.toString(), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -214,8 +215,10 @@ export function postLogin(data: LoginRequest): Promise<LoginResponse> {
 
 // Register
 export function postRegister(data: RegisterRequest) {
-  const apiUrl = process.env.NEXT_PUBLIC_BASE_API_URL + "auth/register";
-  return fetch(apiUrl, {
+  const reqUrl = new URL(
+    process.env.NEXT_PUBLIC_BASE_API_URL + "auth/register",
+  );
+  return fetch(reqUrl.toString(), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
