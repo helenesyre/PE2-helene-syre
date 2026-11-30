@@ -31,7 +31,6 @@ export default function VenueDetails() {
 
   const venueCreated = formatDate(venueData.data.created);
   const venueUpdated = formatDate(venueData.data.updated);
-  console.log(venueData.data);
 
   return (
     <section className="mt-6 md:mt-10 xl:mt-12 mb-24 px-6 md:px-10 lg:px-16 xl:px-40">
