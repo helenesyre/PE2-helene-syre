@@ -251,3 +251,20 @@
     @apply outline-none ring-2 ring-deep-forest-300;
   }
 }
+
+/* Booking calendar styles */
+.rdp-root.booking-calendar {
+  /* Main color - includes today and selected dates */
+  --rdp-accent-color: var(--color-ocean-500);
+  --rdp-accent-background-color: var(--color-ocean-500);
+
+  /* Dates between check-in and check-out */
+  --rdp-range_middle-background-color: var(--color-ocean-50);
+  --rdp-range_middle-color: var(--color-deep-forest-500);
+
+  /* Today's date */
+  --rdp-today-color: var(--color-ocean-500);
+
+  /* Disabled dates - includes past and already booked dates */
+  --rdp-disabled-opacity: 0.4;
+}
