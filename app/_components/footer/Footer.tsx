@@ -1,5 +1,5 @@
 "use client";
-
+import { useToast, ToastType } from "@/app/_lib/stores";
 import Link from "next/link";
 import Logo from "../ui/Logo";
 import { CircleArrowRight } from "lucide-react";
@@ -14,13 +14,25 @@ import { useAuth } from "@/app/_lib/stores";
 // Footer component for the application
 export default function Footer() {
   const { isAuthenticated } = useAuth();
+  const { addMessage } = useToast();
   return (
     <footer className="flex flex-col xl:flex-row items-start xl:items-stretch justify-between py-16 px-6 md:px-10 lg:px-16 gap-16 bg-cloud-white-50">
       <div className="flex flex-col items-start gap-8 xl:gap-32">
         {/* Newsletter */}
         <div className="flex flex-col items-start gap-4">
           <h2>Subscribe to our newsletter</h2>
-          <form className="inline-flex items-center gap-4 border-b border-deep-forest-500 pb-3">
+          <form
+            className="inline-flex items-center gap-4 border-b border-deep-forest-500 pb-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              e.currentTarget.reset();
+              addMessage({
+                type: ToastType.SUCCESS,
+                message: "Subscribed to newsletter!",
+                duration: 3000,
+              });
+            }}
+          >
             <input
               type="email"
               id="email"
