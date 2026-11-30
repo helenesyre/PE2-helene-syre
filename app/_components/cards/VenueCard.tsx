@@ -10,8 +10,10 @@ import Button from "../ui/Button";
 // Product card component
 export default function VenueCard({
   venueData,
+  preview = false,
 }: {
   venueData: VenueResponseData;
+  preview?: boolean;
 }) {
   const venueMeta = venueData.meta || {};
   const venueMetaTagsMap = Object.entries(venueMeta).filter(
@@ -34,7 +36,7 @@ export default function VenueCard({
           {(venueData.rating ?? 0).toFixed(1)}
         </Tag>
         <Image
-          src={venueData.media?.[0]?.url || "/images/placeholder.png"}
+          src={venueData.media?.[0]?.url ?? "/images/placeholder.png"}
           alt={venueData.media?.[0]?.alt || "Venue"}
           fill
           loading="eager"
@@ -47,10 +49,23 @@ export default function VenueCard({
         <div>
           <div className="mb-4">
             <span className="label-text-lowercase text-ocean-700">
-              {venueData.location?.city}・{venueData.location?.country}
+              {venueData.location?.city && venueData.location?.city !== ""
+                ? venueData.location?.city
+                : "Location"}
+              ・
+              {venueData.location?.country && venueData.location?.country !== ""
+                ? venueData.location?.country
+                : "Country"}
             </span>
-            <h3 className="line-clamp-2">{venueData.name}</h3>
-            <p>Up to {venueData.maxGuests} guests</p>
+            <h3 className="line-clamp-2">
+              {venueData.name && venueData.name !== ""
+                ? venueData.name
+                : "Venue Name"}
+            </h3>
+            <p>
+              Up to {isNaN(venueData.maxGuests) ? "-" : venueData.maxGuests}{" "}
+              guests
+            </p>
           </div>
           <div className="flex gap-2">
             {venueMetaTagsMap.length > 0 ? (
@@ -69,13 +84,15 @@ export default function VenueCard({
         {/* Price and view button */}
         <div className="flex items-center justify-between pt-3 border-t border-cloud-white-600">
           <div className="flex items-center gap-2">
-            <p className="price-text">NOK {venueData.price}</p>
+            <p className="price-text">
+              NOK {isNaN(venueData.price) ? "---" : venueData.price}
+            </p>
             <p className="small-text text-stone-700">/ night</p>
           </div>
           <Button
             variant="small"
             color="primary"
-            href={`/venues/${venueData.id}`}
+            href={preview ? "#" : `/venues/${venueData.id}`}
           >
             View
           </Button>
