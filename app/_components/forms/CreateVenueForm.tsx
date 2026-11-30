@@ -5,7 +5,7 @@ import { ManageVenueSchema } from "@/app/_lib/schema";
 import { countWords } from "@/app/_lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import z from "zod";
 import Image from "next/image";
 import { CircleAlert, X } from "lucide-react";
@@ -13,9 +13,18 @@ import { useMutation } from "@tanstack/react-query";
 import { createVenue } from "@/app/_lib/api";
 import { ToastType, useToast } from "@/app/_lib/stores";
 import { useRouter } from "next/navigation";
-import { ManageVenueRequest, ManageVenueResponse } from "@/app/_lib/types";
+import {
+  ManageVenueRequest,
+  ManageVenueResponse,
+  VenueOwner,
+  VenueResponseData,
+} from "@/app/_lib/types";
 
-export default function CreateVenueForm() {
+export default function CreateVenueForm({
+  setVenuePreviewData,
+}: {
+  setVenuePreviewData: (data: VenueResponseData) => void;
+}) {
   const { addMessage } = useToast();
   const { data: authData } = useAuth();
   const router = useRouter();
@@ -30,6 +39,7 @@ export default function CreateVenueForm() {
     trigger,
     handleSubmit,
     formState: { errors },
+    watch,
   } = useForm<z.infer<typeof ManageVenueSchema>>({
     resolver: zodResolver(ManageVenueSchema),
     defaultValues: {
@@ -103,6 +113,10 @@ export default function CreateVenueForm() {
     remove(index);
     trigger("media");
   }
+  useEffect(() => {
+    setVenuePreviewData({} as VenueResponseData);
+    watch((value) => setVenuePreviewData(value as VenueResponseData));
+  }, [setVenuePreviewData, watch]);
 
   return (
     <form
