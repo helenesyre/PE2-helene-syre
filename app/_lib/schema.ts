@@ -9,6 +9,7 @@ export const LoginFormSchema = z.object({
     })
     .trim()
     .min(5, "Email must be at least 5 characters")
+    .max(150, "Email cannot be longer than 150 characters")
     .endsWith("@stud.noroff.no", {
       message: "Only @stud.noroff.no are allowed",
     }),
@@ -27,7 +28,7 @@ export const RegisterFormSchema = z
       .string()
       .trim()
       .min(3, "Username must be at least 3 characters")
-      .max(50, "Username cannot be longer than 50 characters"),
+      .max(20, "Username cannot be longer than 20 characters"),
     // Email address of the person submitting the login form
     email: z
       .email({
@@ -35,6 +36,7 @@ export const RegisterFormSchema = z
       })
       .trim()
       .min(5, "Email must be at least 5 characters")
+      .max(150, "Email cannot be longer than 150 characters")
       .endsWith("@stud.noroff.no", {
         message: "Only @stud.noroff.no are allowed",
       }),
