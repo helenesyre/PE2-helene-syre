@@ -122,7 +122,9 @@ export default function Navbar() {
   });
 
   return (
-    <header>
+    <header
+      className={`${pathname === "/" ? "bg-deep-forest-500" : "bg-cloud-white-50"}`}
+    >
       <nav
         className={`flex items-center justify-between p-6 md:px-10 lg:px-16 transition-[padding] duration-300 ${pathname === "/" ? " bg-transparent text-cloud-white-500 absolute top-0 left-0 w-full z-90" : "bg-cloud-white-50"}`}
       >

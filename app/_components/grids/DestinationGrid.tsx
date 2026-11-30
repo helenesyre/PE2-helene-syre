@@ -55,7 +55,7 @@ export default function DestinationGrid() {
         <Link
           key={card.src}
           href="/venues"
-          className={`group relative cursor-pointer flex flex-col justify-end h-105 transition-opacity duration-300 ${card.span}`}
+          className={`group relative cursor-pointer bg-deep-forest-500 rounded-2xl flex flex-col justify-end h-105 transition-opacity duration-300 ${card.span}`}
         >
           <Image
             src={card.src}

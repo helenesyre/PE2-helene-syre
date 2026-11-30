@@ -9,14 +9,14 @@ export default function Home() {
   return (
     <section className="flex flex-col flex-1 z-0 relative">
       {/* Hero image */}
-      <section className="relative h-205 p-6 md:p-12">
+      <section className="relative h-205 p-6 md:p-12 bg-deep-forest-500">
         {/* Hero image */}
         <Image
           src="/images/hero.jpg"
           alt="Hero"
           fill
           priority
-          className="object-cover"
+          className="object-cover bg-deep-forest-500"
         />
         <div className="absolute inset-0 bg-black opacity-60"></div>
         {/* Hero title and description */}
