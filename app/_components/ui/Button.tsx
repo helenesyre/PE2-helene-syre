@@ -84,7 +84,7 @@ export default function Button(props: ButtonProps) {
   }
 
   // Combine all the CSS classes for the button
-  const buttonClasses = `${variantClass} ${colorClass} ${widthClass} text-base font-semibold rounded-full h-fit flex items-center justify-center gap-2 cursor-pointer hover:shadow-md transition-all duration-300 ${props.className ?? ""}`;
+  const buttonClasses = `${variantClass} ${colorClass} ${widthClass} text-base disabled:bg-neutral-200 disabled:text-neutral-400 disabled:cursor-not-allowed font-semibold rounded-full h-fit flex items-center justify-center gap-2 cursor-pointer hover:shadow-md transition-all duration-300 ${props.className ?? ""}`;
   // Define the content of the button, including optional prefix and suffix
   const content = (
     <>

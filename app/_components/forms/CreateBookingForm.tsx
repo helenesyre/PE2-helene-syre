@@ -10,12 +10,12 @@ import {
 import { DateRange, DayPicker } from "@daypicker/react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import z from "zod";
 import { useState } from "react";
 import Button from "../ui/Button";
+import { Modal } from "../modal/Modal";
 
 export function CreateBookingForm({
   venueData,
@@ -24,14 +24,19 @@ export function CreateBookingForm({
 }) {
   const { addMessage } = useToast();
   const { data: authData } = useAuth();
-  const router = useRouter();
   const [selectedRange, setSelectedRange] = useState<DateRange>();
+  const [modalState, setModalState] = useState(false);
+  const handleModal = () => {
+    setModalState(!modalState);
+  };
+  const queryClient = useQueryClient();
 
   // Reach hook form
   const {
     register,
     handleSubmit,
     formState: { errors },
+    reset,
   } = useForm<z.infer<typeof CreateBookingSchema>>({
     resolver: zodResolver(CreateBookingSchema),
     defaultValues: {
@@ -55,7 +60,10 @@ export function CreateBookingForm({
         duration: 10000,
         type: ToastType.SUCCESS,
       });
-      router.push("/profile");
+      queryClient.invalidateQueries({ queryKey: ["venue", venueData?.id] });
+      setModalState(false);
+      setSelectedRange(undefined);
+      reset();
     },
     onError: (error) => {
       addMessage({
@@ -67,7 +75,7 @@ export function CreateBookingForm({
   });
 
   return (
-    <aside className="sticky top-10 self-start col-span-1 flex flex-col gap-6 p-6 w-fit h-fit bg-cloud-white-50 rounded-2xl">
+    <aside className="sticky top-10 self-start col-span-1 flex flex-col gap-6 p-6 w-fit h-fit max-w-min bg-cloud-white-50 rounded-2xl">
       <div className="sr-only">
         <h2>Booking calendar</h2>
         <p>
@@ -83,6 +91,27 @@ export function CreateBookingForm({
           mutation.mutate({ accessToken: authData.accessToken, data });
         })}
       >
+        <Modal
+          title="Confirm booking"
+          content="Are you sure you want to confirm this booking?"
+          actions={
+            <>
+              <Button
+                variant="small"
+                color="ghost"
+                width="fit"
+                onClick={handleModal}
+              >
+                Cancel
+              </Button>
+              <Button variant="small" color="primary" width="fit" type="submit">
+                Confirm booking
+              </Button>
+            </>
+          }
+          modalState={modalState}
+          toggleModal={handleModal}
+        />
         <DayPicker
           className="booking-calendar"
           mode="range"
@@ -122,9 +151,26 @@ export function CreateBookingForm({
           <p>Price per night</p>
           <p className="price-text">${venueData?.price || 0}</p>
         </div>
-        <Button variant="medium" color="primary" type="submit" className="mt-4">
+        <Button
+          variant="medium"
+          color="primary"
+          className="mt-4"
+          onClick={handleModal}
+          disabled={
+            !authData?.accessToken || authData?.email === venueData?.owner.email
+          }
+        >
           Book
         </Button>
+        {!authData?.accessToken && (
+          <p className="text-center mt-3">
+            You must be logged in to make a booking. Please sign in{" "}
+            <a href="/login" className="link-text">
+              here
+            </a>
+            .
+          </p>
+        )}
       </form>
     </aside>
   );
