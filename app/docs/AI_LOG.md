@@ -249,3 +249,21 @@ images: {
 - It pointed out that `.min(8, ...)` still counts characters, and that the same `.refine()` pattern can be used for a minimum word count.
 
 **After using AI:** I decided to implement the `.refine()` check for my max word count, but decided to keep the character-based `.min()` for the minimum length requirement, as it ensures a reasonable description length even if the word count is low.
+
+---
+
+## Booking calendar styles missing on deployed site
+
+**Tool used:** Claude Code (Claude Opus 5.5) in VS Code
+
+**Date:** 30 November 2026
+
+**Purpose:** The custom colours on my booking calendar (`DayPicker`) showed up on localhost, but the deployed site still used the default react-day-picker styles. I wanted to find out why.
+
+**Outcome:** Claude gave me some possible reasons why the styles were missing:
+
+1. The deploy itself. On your hosting dashboard (Vercel, Netlify, etc.), see whether the latest deploy is cc4f938 and whether its build passed. If a build fails, the host keeps serving the previous one, which won't have these styles.
+2. The branch it deploys from. Make sure the host builds from main.
+3. Browser cache. Try a hard refresh (Cmd+Shift+R) or a private window.
+
+**After using AI:** I knew for a fact my deploy was successful and the branch was correct, so I focused on browser cache and DevTools. A hard refresh did not solve the problem, and I also checked incognito mode, but the styles were still missing. I then found out myself I just had forgotten to push the class name that I added to the calendar.

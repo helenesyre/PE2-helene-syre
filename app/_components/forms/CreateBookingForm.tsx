@@ -84,6 +84,7 @@ export function CreateBookingForm({
         })}
       >
         <DayPicker
+          className="booking-calendar"
           mode="range"
           timeZone="UTC"
           // disable dates before today + already booked dates
