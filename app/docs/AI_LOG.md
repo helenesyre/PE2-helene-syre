@@ -252,6 +252,43 @@ images: {
 
 ---
 
+## Zustand auth store in middleware
+
+**Tool used:** Claude Code (Claude Opus 5.5) in VS Code
+
+**Date:** 29 November 2026
+
+**Purpose:** When checking authentication in the middleware, I wanted to access the auth data from the zustand store to make sure the user was authenticated and had access to the site before allowing them to proceed.
+
+**Outcome:**
+
+- It explained that you cant access the Zustand store directly in the middleware, because the middleware runs on the server side and the store is client-side only.
+- It suggested that i should change the storage to persist as a cookie, so that the authentication data is available on the server side for the middleware to read.
+
+**After using AI:** I updated the zustand store to persist the auth data as a cookie, ensuring that the middleware can access the authentication information on the server side for validation against protected routes.
+
+---
+
+## EditProfileForm localStorage and cookie sync
+
+**Tool used:** Claude Code (Claude Opus 5.5) in VS Code
+
+**Date:** 29 November 2026
+
+**Purpose:** When I edited my profile, the profile data saved in the `auth` cookie (through the zustand `persist` store) wasn't updated. I wanted to find out how to keep it in sync after a successful edit.
+
+**Outcome:**
+
+- It explained that `persist` already writes to the cookie every time the store's `set` runs, so I didn't need to update the cookie by hand.
+- It found the bug in `EditProfileForm.tsx`: I called `setData(() => ({ ...authData, ...response.data }))`, but `setData` expects the new data object, not a function. That meant `data` became a function, which can't be saved as JSON, so the login data in the cookie was lost.
+- It changed the call to pass a plain object that keeps the existing auth data (including `accessToken`) and only overwrites `avatar`, `banner` and `venueManager` from the response. It also removed the unused `LoginResponseData` import.
+- It pointed out that `bio` isn't part of `LoginResponseData`, and that cookies are limited to about 4 KB (base64 makes the value about a third bigger), so `bio` should still be read from the profile API instead of the cookie.
+- It noted that the data is stored in a cookie, not localStorage, and that if I re-enable the commented-out check in `middleware.ts`, I'll need to base64-decode the cookie value before `JSON.parse`.
+
+**After using AI:** After implementing the suggested changes, the profile data in the `auth` cookie stayed in sync with the edits made in `EditProfileForm`. The `setData` call now correctly updates the cookie, and I no longer need to manually handle localStorage or cookie updates for the profile data.
+
+---
+
 ## Booking calendar styles missing on deployed site
 
 **Tool used:** Claude Code (Claude Opus 5.5) in VS Code

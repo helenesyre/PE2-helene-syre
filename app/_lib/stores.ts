@@ -1,6 +1,12 @@
 import { create } from "zustand";
 import { LoginResponseData } from "./types";
-import { persist, createJSONStorage } from "zustand/middleware";
+import { persist, createJSONStorage, StateStorage } from "zustand/middleware";
+function base64Encode(str: string) {
+  return btoa(unescape(encodeURIComponent(str)));
+}
+function base64Decode(str: string) {
+  return decodeURIComponent(escape(atob(str)));
+}
 
 type authStore = {
   data: LoginResponseData | null;
@@ -10,6 +16,20 @@ type authStore = {
   isVenueManager: () => boolean;
 };
 
+const cookieStorage: StateStorage = {
+  getItem: (name) => {
+    if (typeof document === "undefined") return null;
+    const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
+    return match ? base64Decode(match[1]) : null;
+  },
+  setItem: (name, value) => {
+    document.cookie = `${name}=${base64Encode(value)}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax`;
+  },
+  removeItem: (name) => {
+    document.cookie = `${name}=; path=/; max-age=0`;
+  },
+};
+
 export const useAuth = create<authStore>()(
   persist(
     (set, get) => ({
@@ -17,7 +37,11 @@ export const useAuth = create<authStore>()(
       setData: (newData: LoginResponseData) => {
         set({ data: newData });
       },
-      logout: () => set({ data: null }),
+      logout: () => {
+        set({ data: null });
+        document.cookie = `auth=; path=/; max-age=0`;
+        cookieStorage.removeItem("auth");
+      },
       isAuthenticated: () => {
         return get().data != null;
       },
@@ -27,7 +51,7 @@ export const useAuth = create<authStore>()(
     }),
     {
       name: "auth",
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(() => cookieStorage),
     },
   ),
 );
