@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Tag from "../ui/Tags";
+import Map from "../ui/Map";
 
 export function VenueDetailsInformation({
   venueData,
@@ -107,6 +108,15 @@ export function VenueDetailsInformation({
           {venueData.location.zip ?? "No zip"},{" "}
           {venueData.location.country ?? "No country"}
         </p>
+
+        {venueData.location.lat && venueData.location.lng && (
+          <div className="h-96 w-full rounded-2xl overflow-hidden">
+            <Map
+              posix={[venueData.location.lat, venueData.location.lng]}
+              zoom={15}
+            />
+          </div>
+        )}
       </section>
     </article>
   );
