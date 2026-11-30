@@ -38,6 +38,7 @@ export type RegisterRequest = {
 export type LoginResponseData = {
   name: string;
   email: string;
+  bio: string;
   avatar: ImageData;
   banner: ImageData;
   accessToken: string;
@@ -72,7 +73,16 @@ export type UpdateProfileRequest = {
   venueManager?: boolean;
 };
 
-export type UpdateProfileResponse = ApiResponse<ProfileResponseData>;
+export type UpdateProfileResponseData = {
+  name: string;
+  email: string;
+  bio: string;
+  avatar: ImageData;
+  banner: ImageData;
+  venueManager: boolean;
+};
+
+export type UpdateProfileResponse = ApiResponse<UpdateProfileResponseData>;
 
 // Navigation types
 export type NavLink = {

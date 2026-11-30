@@ -118,3 +118,22 @@ export const CreateBookingSchema = z.object({
   venueId: z.string().trim(),
   guests: z.number().min(1, "Guests must be at least 1"),
 });
+
+export const EditProfileSchema = z.object({
+  avatar: z.object({
+    url: z.string().trim(),
+    alt: z.string().trim(),
+  }),
+  banner: z.object({
+    url: z.string().trim(),
+    alt: z.string().trim(),
+  }),
+  venueManager: z.boolean(),
+  bio: z
+    .string()
+    .trim()
+    .refine((value) => countWords(value) <= 160, {
+      message: "Bio cannot be longer than 160 words",
+    })
+    .optional(),
+});

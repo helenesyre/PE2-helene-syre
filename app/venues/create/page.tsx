@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
-import CreateVenueForm from "@/app/_components/forms/CreateVenueForm";
-import { Suspense } from "react";
+import CreateVenue from "./CreateVenue";
 
-export default function CreateVenue() {
+export default function CreateVenuePage() {
   return (
     <section className="mt-12 mb-24 px-6 md:px-10 lg:px-16 xl:px-40">
       <div className="flex flex-col gap-2 mb-18">
@@ -20,27 +19,7 @@ export default function CreateVenue() {
           in the preview.
         </p>
       </div>
-      <div className="flex flex-col-reverse lg:flex-row gap-10">
-        <article className="flex-4">
-          <Suspense fallback={null}>
-            <CreateVenueForm />
-          </Suspense>
-        </article>
-        {/* Profile preview */}
-        <aside className="flex-3 mb-0 lg:mb-8">
-          <figure className="sticky top-10 self-start">
-            <div className="flex flex-col p-6 bg-cloud-white-50 gap-8 rounded-2xl overflow-hidden">
-              <h2>Venue preview</h2>
-              <p>
-                Preview of your venue will appear here as you fill out the form.
-              </p>
-            </div>
-            <figcaption className="text-center small-text text-deep-forest-400 mt-4">
-              Updates as you fill in the form.
-            </figcaption>
-          </figure>
-        </aside>
-      </div>
+      <CreateVenue />
     </section>
   );
 }

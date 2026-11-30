@@ -7,12 +7,11 @@ import {
   ManageVenueRequest,
   ManageVenueResponse,
   RegisterRequest,
-  ProfileBookingResponseData,
-  ApiResponse,
-  CreateBookingResponseData,
   CreateBookingRequest,
   ProfileBookingResponse,
   CreateBookingResponse,
+  UpdateProfileRequest,
+  UpdateProfileResponse,
 } from "./types";
 
 // Fetch user profile from the API
@@ -37,6 +36,41 @@ export function getProfile(
       }
       if (!res.ok) {
         throw new Error(`Failed to fetch profile`);
+      }
+      return res.json();
+    })
+    .catch((error) => {
+      throw error;
+    });
+}
+
+export function updateProfile({
+  accessToken,
+  profileName,
+  data,
+}: {
+  accessToken: string;
+  profileName: string;
+  data: UpdateProfileRequest;
+}): Promise<UpdateProfileResponse> {
+  const reqUrl = new URL(
+    process.env.NEXT_PUBLIC_BASE_API_URL + "holidaze/profiles/" + profileName,
+  );
+  return fetch(reqUrl.toString(), {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${accessToken || ""}`,
+      "X-Noroff-API-Key": process.env.NEXT_PUBLIC_API_KEY || "",
+    },
+    body: JSON.stringify(data),
+  })
+    .then((res) => {
+      if (res.status === 400 || res.status === 401 || res.status === 404) {
+        throw new Error("Profile not found");
+      }
+      if (!res.ok) {
+        throw new Error(`Failed to update profile`);
       }
       return res.json();
     })
@@ -233,9 +267,8 @@ export function postRegister(data: RegisterRequest) {
     }),
   })
     .then((res) => {
-      if (res.status === 400 || res.status === 404) return null;
       if (!res.ok) {
-        throw new Error(`Failed to authenticate`);
+        throw new Error("Failed to register");
       }
       return res.json();
     })

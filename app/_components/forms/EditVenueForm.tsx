@@ -5,7 +5,7 @@ import { ManageVenueSchema } from "@/app/_lib/schema";
 import { countWords } from "@/app/_lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import z from "zod";
 import Image from "next/image";
 import { CircleAlert, X } from "lucide-react";
@@ -21,8 +21,10 @@ import {
 
 export default function EditVenueForm({
   venueData,
+  setVenuePreviewData,
 }: {
   venueData: VenueResponseData;
+  setVenuePreviewData: (data: VenueResponseData) => void;
 }) {
   const { addMessage } = useToast();
   const { data: authData } = useAuth();
@@ -38,6 +40,7 @@ export default function EditVenueForm({
     trigger,
     handleSubmit,
     formState: { errors },
+    watch,
   } = useForm<z.infer<typeof ManageVenueSchema>>({
     resolver: zodResolver(ManageVenueSchema),
     defaultValues: {
@@ -68,6 +71,10 @@ export default function EditVenueForm({
       });
     },
   });
+  useEffect(() => {
+    setVenuePreviewData(venueData);
+    watch((value) => setVenuePreviewData(value as VenueResponseData));
+  }, [venueData, setVenuePreviewData, watch]);
 
   const desc = useWatch({ control, name: "description" });
   const wordCount = countWords(desc);
