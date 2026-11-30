@@ -96,7 +96,12 @@ export default function Venues() {
               placeholder="Search for venues..."
               value={searchInput}
               className="py-4 px-6 w-full bg-cloud-white-50 border border-cloud-white-600 rounded-4xl shadow-[inset_0_4px_4px_0_rgba(0,0,0,0.25)]"
-              onChange={(e) => setSearchInput(e.target.value)}
+              onChange={(e) => {
+                setSearchInput(e.target.value);
+                if (search !== "" && e.target.value === "") {
+                  setSearch("");
+                }
+              }}
             />
             <button
               type="submit"
