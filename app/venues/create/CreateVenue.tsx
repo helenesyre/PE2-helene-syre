@@ -1,7 +1,7 @@
 "use client";
 import VenueCard from "@/app/_components/cards/VenueCard";
 import CreateVenueForm from "@/app/_components/forms/CreateVenueForm";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { VenueResponseData } from "@/app/_lib/types";
 
 export default function CreateVenue() {
