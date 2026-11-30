@@ -18,10 +18,10 @@ export function VenueDetailsInformation({
     <article className="flex flex-col gap-10 flex-1">
       {/* Venue information */}
       <section className="flex flex-col gap-4">
-        <h1>{venueData.name}</h1>
+        <h1 className="break-all">{venueData.name}</h1>
         <div className="flex flex-col lg:flex-row flex-wrap gap-2 justify-between">
           <div className="flex items-center gap-4">
-            <span className="lead-text text-ocean-700">
+            <span className="lead-text text-ocean-700 break-all">
               {venueData.maxGuests} guests・{venueData.location.city},{" "}
               {venueData.location.country}
             </span>
@@ -51,10 +51,10 @@ export function VenueDetailsInformation({
             />
           </div>
           <div className="flex flex-col gap-0">
-            <p className="text-lg font-semibold">
+            <p className="text-lg font-semibold break-all">
               {venueData.owner.name ?? "No name"}
             </p>
-            <p>{venueData.owner.email ?? "No email"}</p>
+            <p className="break-all">{venueData.owner.email ?? "No email"}</p>
           </div>
         </div>
       </section>
@@ -62,7 +62,9 @@ export function VenueDetailsInformation({
       {/* Description */}
       <section className="flex flex-col gap-4">
         <h2>Description:</h2>
-        <p>{venueData.description ?? "No description available"}</p>
+        <p className="break-all">
+          {venueData.description ?? "No description available"}
+        </p>
       </section>
       {/* What the place offers */}
       <section className="flex flex-col gap-4">
@@ -99,7 +101,7 @@ export function VenueDetailsInformation({
       {/* Location */}
       <section className="flex flex-col gap-4">
         <h2>Location:</h2>
-        <p>
+        <p className="break-all">
           {venueData.location.address ?? "No address"},{" "}
           {venueData.location.city ?? "No city"},{" "}
           {venueData.location.zip ?? "No zip"},{" "}

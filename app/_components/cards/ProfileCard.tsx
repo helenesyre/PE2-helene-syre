@@ -73,10 +73,10 @@ export default function ProfileCard() {
                   Customer
                 </Tag>
               )}
-              <h2 className="mt-2 mb-1">{profileData?.data?.name}</h2>
-              <p>{profileData?.data?.email}</p>
+              <h2 className="mt-2 mb-1 break-all">{profileData?.data?.name}</h2>
+              <p className="break-all">{profileData?.data?.email}</p>
             </div>
-            <p className="text-deep-forest-400">
+            <p className="text-deep-forest-400 break-all">
               {profileData?.data?.bio || "No bio added yet."}
             </p>
           </div>
