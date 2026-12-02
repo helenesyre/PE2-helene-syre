@@ -9,7 +9,7 @@ import { useMutation } from "@tanstack/react-query";
 import { updateProfile } from "@/app/_lib/api";
 import { ToastType, useAuth, useToast } from "@/app/_lib/stores";
 import { useRouter } from "next/navigation";
-import { countWords } from "@/app/_lib/utils";
+import { countCharacters } from "@/app/_lib/utils";
 import { CircleAlert } from "lucide-react";
 
 export default function EditProfileForm({
@@ -70,6 +70,7 @@ export default function EditProfileForm({
 
   const desc = useWatch({ control, name: "bio" });
   const wordCount = countWords(desc);
+  const charCount = countCharacters(desc);
   if (!authData) return null;
   return (
     <form
@@ -223,7 +224,7 @@ export default function EditProfileForm({
               rows={4}
             ></textarea>
             {/* Word counter */}
-            <p className="text-right">{wordCount} / 160 words</p>
+            <p className="text-right">{charCount} / 160 characters</p>
             <div className="flex gap-2 ml-4">
               {errors.bio?.message && (
                 <CircleAlert

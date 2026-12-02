@@ -27,3 +27,8 @@ export function countWords(text?: string) {
   if (trimmed === "") return 0;
   return trimmed.split(/\s+/).length;
 }
+
+// Count the characters in a string including spaces
+export function countCharacters(text?: string) {
+  return text?.length ?? 0;
+}

@@ -134,8 +134,6 @@ export const EditProfileSchema = z.object({
   bio: z
     .string()
     .trim()
-    .refine((value) => countWords(value) <= 160, {
-      message: "Bio cannot be longer than 160 words",
-    })
+    .max(160, "Bio cannot be longer than 160 characters")
     .optional(),
 });

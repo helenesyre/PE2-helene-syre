@@ -65,7 +65,7 @@ export default function EditProfileSkeleton() {
                 </label>
                 <div className="h-24 bg-cloud-white-50 border border-cloud-white-600 rounded-4xl w-full shadow-[inset_0_4px_4px_0_rgba(0,0,0,0.25)]"></div>
                 {/* Word counter */}
-                <p className="text-right">0 / 160 words</p>
+                <p className="text-right">0 / 160 characters</p>
               </div>
             </div>
           </section>

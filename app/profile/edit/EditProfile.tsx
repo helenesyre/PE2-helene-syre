@@ -78,12 +78,14 @@ export default function EditProfile() {
                       Customer
                     </Tag>
                   )}
-                  <h2 className="mt-2 mb-1">
+                  <h2 className="mt-2 mb-1 break-all">
                     {previewProfileData?.name || "Username"}
                   </h2>
-                  <p>{previewProfileData?.email || "email@example.com"}</p>
+                  <p className="break-all">
+                    {previewProfileData?.email || "email@example.com"}
+                  </p>
                 </div>
-                <p className="text-deep-forest-400">
+                <p className="text-deep-forest-400 break-all">
                   {previewProfileData?.bio || "No bio available."}
                 </p>
               </div>
