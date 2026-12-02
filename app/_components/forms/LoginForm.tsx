@@ -25,7 +25,7 @@ export default function LoginForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
   } = useForm<z.infer<typeof LoginFormSchema>>({
     resolver: zodResolver(LoginFormSchema),
@@ -129,6 +129,7 @@ export default function LoginForm() {
         width="full"
         type="submit"
         className="my-6"
+        disabled={isSubmitting}
       >
         Login
         <LogIn size={20} strokeWidth={2} className="ml-2 inline-block" />

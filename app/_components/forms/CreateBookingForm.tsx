@@ -35,7 +35,7 @@ export function CreateBookingForm({
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
   } = useForm<z.infer<typeof CreateBookingSchema>>({
     resolver: zodResolver(CreateBookingSchema),
@@ -104,7 +104,13 @@ export function CreateBookingForm({
               >
                 Cancel
               </Button>
-              <Button variant="small" color="primary" width="fit" type="submit">
+              <Button
+                variant="small"
+                color="primary"
+                width="fit"
+                type="submit"
+                disabled={isSubmitting}
+              >
                 Confirm booking
               </Button>
             </>

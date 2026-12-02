@@ -38,7 +38,7 @@ export default function CreateVenueForm({
     control,
     trigger,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     watch,
   } = useForm<z.infer<typeof ManageVenueSchema>>({
     resolver: zodResolver(ManageVenueSchema),
@@ -585,7 +585,12 @@ export default function CreateVenueForm({
         <Button variant="medium" color="ghost" href="/bookings">
           Cancel
         </Button>
-        <Button variant="medium" color="primary" type="submit">
+        <Button
+          variant="medium"
+          color="primary"
+          type="submit"
+          disabled={isSubmitting}
+        >
           Create Venue
         </Button>
       </div>

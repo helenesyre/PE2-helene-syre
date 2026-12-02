@@ -27,7 +27,7 @@ export default function EditProfileForm({
     control,
     handleSubmit,
     watch,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<z.infer<typeof EditProfileSchema>>({
     resolver: zodResolver(EditProfileSchema),
     defaultValues: profileData || {},
@@ -69,7 +69,6 @@ export default function EditProfileForm({
   }, [profileData, setPreviewProfileData, watch]);
 
   const desc = useWatch({ control, name: "bio" });
-  const wordCount = countWords(desc);
   const charCount = countCharacters(desc);
   if (!authData) return null;
   return (
@@ -278,7 +277,12 @@ export default function EditProfileForm({
         <Button variant="medium" color="ghost" href="/profile">
           Cancel
         </Button>
-        <Button variant="medium" color="primary" type="submit">
+        <Button
+          variant="medium"
+          color="primary"
+          type="submit"
+          disabled={isSubmitting}
+        >
           Save profile
         </Button>
       </div>

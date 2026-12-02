@@ -28,7 +28,7 @@ export default function RegisterForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
   } = useForm<z.infer<typeof RegisterFormSchema>>({
     resolver: zodResolver(RegisterFormSchema),
@@ -216,6 +216,7 @@ export default function RegisterForm() {
         width="full"
         type="submit"
         className="my-6"
+        disabled={isSubmitting}
       >
         Create account
         <UserRoundPlus
