@@ -8,6 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { formatDate } from "@/app/_lib/utils";
 import { VenueDetailsImages } from "./VenueDetailsImages";
 import { VenueDetailsInformation } from "./VenueDetailsInformation";
+import VenueDetailsSkeleton from "../skeleton/VenueDetailsSkeleton";
 
 export default function VenueDetails() {
   const { venue_id: venueId } = useParams<{ venue_id: string }>();
@@ -22,7 +23,7 @@ export default function VenueDetails() {
   });
 
   if (isPending) {
-    return <p>Loading...</p>;
+    return <VenueDetailsSkeleton />;
   }
 
   if (isError) {

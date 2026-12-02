@@ -1,4 +1,5 @@
 "use client";
+import VenuesSkeleton from "@/app/_components/skeleton/VenuesSkeleton";
 import { useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
 import VenuesGrid from "../_components/grids/VenuesGrid";
@@ -74,7 +75,7 @@ export default function Venues() {
   }
 
   if (isPending) {
-    return <p>Loading...</p>;
+    return <VenuesSkeleton />;
   }
 
   if (isError) {

@@ -1,5 +1,6 @@
 "use client";
 import YourVenuesCard from "../cards/YourVenuesCard";
+import YourVenuesGridSkeleton from "../skeleton/YourVenuesGridSkeleton";
 import { getVenuesByProfile } from "@/app/_lib/api";
 import { useAuth } from "@/app/_lib/stores";
 import { useQuery } from "@tanstack/react-query";
@@ -14,7 +15,7 @@ export default function YourVenuesGrid() {
   });
 
   if (isPending) {
-    return <p>Loading...</p>;
+    return <YourVenuesGridSkeleton />;
   }
   if (isError) {
     return <p>Error loading venues: {error?.message}</p>;

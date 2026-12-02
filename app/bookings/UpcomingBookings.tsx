@@ -1,4 +1,5 @@
 "use client";
+import BookingsListSkeleton from "../_components/skeleton/BookingsListSkeleton";
 import Image from "next/image";
 import Link from "next/link";
 import Tag from "../_components/ui/Tags";
@@ -20,7 +21,7 @@ export default function UpcomingBookings() {
   const tomorrow = new Date(today.getTime() + 86400000);
 
   if (isPending) {
-    return <p>Loading...</p>;
+    return <BookingsListSkeleton />;
   }
   if (isError) {
     return <p>Error loading data: {error?.message}</p>;

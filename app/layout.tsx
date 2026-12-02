@@ -38,12 +38,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col relative">
         {/* Navigation */}
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={null}>
           <Navbar />
         </Suspense>
         <ToastProvider />
         <main className="flex flex-col flex-1">
-          <Suspense fallback={<div>Loading...</div>}>
+          <Suspense fallback={null}>
             <Providers>{children}</Providers>
           </Suspense>
         </main>

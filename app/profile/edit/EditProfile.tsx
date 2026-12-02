@@ -7,6 +7,7 @@ import { ProfileResponse, ProfileResponseData } from "@/app/_lib/types";
 import { getProfile } from "@/app/_lib/api";
 import Image from "next/image";
 import Tag from "@/app/_components/ui/Tags";
+import EditProfileSkeleton from "@/app/_components/skeleton/EditProfileSkeleton";
 
 export default function EditProfile() {
   const { data } = useAuth();
@@ -24,7 +25,7 @@ export default function EditProfile() {
     queryFn: () => getProfile(data?.name || "", data?.accessToken || ""),
   });
 
-  if (isPending) return <p>Loading...</p>;
+  if (isPending) return <EditProfileSkeleton />;
   if (isError) return <p>Error: {error?.message}</p>;
 
   return (

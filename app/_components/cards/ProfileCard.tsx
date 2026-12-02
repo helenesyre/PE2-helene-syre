@@ -1,4 +1,5 @@
 "use client";
+import ProfileCardSkeleton from "../skeleton/ProfileCardSkeleton";
 import { useRouter } from "next/navigation";
 import { getProfile } from "@/app/_lib/api";
 import { useAuth } from "@/app/_lib/stores";
@@ -30,7 +31,7 @@ export default function ProfileCard() {
   });
 
   if (isPending) {
-    return <p>Loading...</p>;
+    return <ProfileCardSkeleton />;
   }
 
   if (isError) {

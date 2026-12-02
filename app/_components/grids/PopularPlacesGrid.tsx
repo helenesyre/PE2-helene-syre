@@ -3,6 +3,7 @@ import { getVenues } from "@/app/_lib/api";
 import VenueCard from "../cards/VenueCard";
 import { VenuesResponse } from "@/app/_lib/types";
 import { useQuery } from "@tanstack/react-query";
+import PopularPlacesGridSkeleton from "../skeleton/PopularPlacesGridSkeleton";
 
 export default function PopularPlacesGrid() {
   const {
@@ -16,7 +17,7 @@ export default function PopularPlacesGrid() {
   });
 
   if (isPending) {
-    return <p>Loading...</p>;
+    return <PopularPlacesGridSkeleton />;
   }
 
   if (isError) {

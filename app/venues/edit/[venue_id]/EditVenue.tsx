@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import EditVenueSkeleton from "@/app/_components/skeleton/EditVenueSkeleton";
 import EditVenueForm from "@/app/_components/forms/EditVenueForm";
 import DeleteVenue from "@/app/_components/cards/DeleteVenue";
 import { useParams } from "next/navigation";
@@ -24,7 +24,7 @@ export default function EditVenue() {
   });
 
   if (isPending) {
-    return <p>Loading...</p>;
+    return <EditVenueSkeleton />;
   }
 
   if (isError) {

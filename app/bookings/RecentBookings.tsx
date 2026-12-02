@@ -7,6 +7,7 @@ import { getVenuesByProfile } from "../_lib/api";
 import { useAuth } from "../_lib/stores";
 import { useQuery } from "@tanstack/react-query";
 import { formatVenueDate } from "../_lib/utils";
+import BookingsListSkeleton from "../_components/skeleton/BookingsListSkeleton";
 
 export default function RecentBookings() {
   const { data: authData } = useAuth();
@@ -20,7 +21,7 @@ export default function RecentBookings() {
   const tomorrow = new Date(today.getTime() + 86400000);
 
   if (isPending) {
-    return <p>Loading...</p>;
+    return <BookingsListSkeleton />;
   }
   if (isError) {
     return <p>Error loading data: {error?.message}</p>;

@@ -1,4 +1,5 @@
 "use client";
+import ManagerVenueStatsSkeleton from "@/app/_components/skeleton/ManagerVenueStats";
 import { getVenuesByProfile } from "@/app/_lib/api";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarCheck, CalendarClock, MapPinned } from "lucide-react";
@@ -14,7 +15,7 @@ export default function ManagerVenueStats() {
       getVenuesByProfile(authData?.name || "", authData?.accessToken || ""),
   });
   if (isPending) {
-    return <p>Loading...</p>;
+    return <ManagerVenueStatsSkeleton />;
   }
   if (isError) {
     return <p>Error loading data: {error?.message}</p>;

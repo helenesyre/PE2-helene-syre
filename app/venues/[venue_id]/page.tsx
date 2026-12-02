@@ -3,7 +3,7 @@ import { Suspense } from "react";
 
 export default function VenueDetailsPage() {
   return (
-    <Suspense fallback={<p>Loading...</p>}>
+    <Suspense fallback={null}>
       <VenueDetails />
     </Suspense>
   );

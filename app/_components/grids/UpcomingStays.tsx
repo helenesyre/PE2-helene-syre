@@ -3,6 +3,7 @@ import { useAuth } from "@/app/_lib/stores";
 import BookingCard from "../cards/BookingCard";
 import { useQuery } from "@tanstack/react-query";
 import { getBookingsByProfile } from "@/app/_lib/api";
+import UpcomingStaysSkeleton from "../skeleton/UpcomingStaysSkeleton";
 
 export default function UpcomingStays() {
   const { data: authData } = useAuth();
@@ -18,7 +19,7 @@ export default function UpcomingStays() {
       getBookingsByProfile(authData?.name || "", authData?.accessToken || ""),
   });
 
-  if (isPending) return <p>Loading...</p>;
+  if (isPending) return <UpcomingStaysSkeleton />;
   if (error) return <p>Error loading bookings</p>;
 
   return (
