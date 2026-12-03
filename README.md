@@ -1,8 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PE2 Helene Syre
+
+Holidaze is a venue booking platform that allows users to find and book venues for various events, holidays, and special occasions. You can browse available venues, view details, and make bookings directly through the platform. You can also book venues if you have an account and are logged in. Or, if you are a venue manager, you can list your venue and manage bookings efficiently. This project is built with Next.js, React, TypeScript, Tailwind CSS and Noroff Holidaze API.
+
+**Desktop:** ![Homepage Desktop](/public/images/holidaze-desktop.jpg)
+
+## Links
+
+- **Live site:** [https://pe2-helene-syre.vercel.app/](https://pe2-helene-syre.vercel.app/)
+- **Kanban board:** [https://github.com/users/helenesyre/projects/11/views/1](https://github.com/users/helenesyre/projects/11/views/1)
+- **Gantt chart:** [https://github.com/users/helenesyre/projects/11/views/4/](https://github.com/users/helenesyre/projects/11/views/4/)
+- **Figma style guide:** [https://www.figma.com/design/KDCgko7ONj500ZfkM6o4Ae/PE2?node-id=2-835&t=M2cBs24hLJ3TtMSo-1](https://www.figma.com/design/KDCgko7ONj500ZfkM6o4Ae/PE2?node-id=2-835&t=M2cBs24hLJ3TtMSo-1)
+- **Figma design:** [https://www.figma.com/design/KDCgko7ONj500ZfkM6o4Ae/PE2?node-id=0-1&p=f](https://www.figma.com/design/KDCgko7ONj500ZfkM6o4Ae/PE2?node-id=0-1&p=f)
+- **GitHub repository:** [https://github.com/helenesyre/PE2-helene-syre](https://github.com/helenesyre/PE2-helene-syre)
+
+## Features
+
+**Auth**
+
+- User registration and login
+- Password visibility toggle
+
+**Venue:**
+
+**_For regular users_**
+
+- Browse available venues
+- View venue details
+- Make bookings (_requires user to be logged in_)
+- Cancel bookings (_requires user to be logged in_)
+
+**_For managers_**
+
+- List a new venue
+- Edit venue details
+- Delete a venue
+- Manage bookings for the venue
+- Form validation for venue details
+
+**Profile:**
+
+- Update profile picture and banner
+- Edit bio with character limit
+- Select account type (user or venue manager)
+- Live preview of profile changes
+- Form validation
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org/)
+- [React 19](https://reactjs.org/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [React Hook Form](https://react-hook-form.com/) (for form handling)
+- [Zod](https://zod.dev/) (for form validation)
+- [React DayPicker](https://daypicker.dev/start) and [date-fns](https://date-fns.org/) (for date handling)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [Lucide](https://lucide.dev/) (for icons)
+- [Noroff Holidaze API](https://docs.noroff.dev/docs/v2/holidaze/bookings)
 
 ## Getting Started
 
-First, run the development server:
+To get a local copy of the project up and running, follow these steps:
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/helene-syre/PE2-helene-syre.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd PE2-helene-syre
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+4. Create a `.env` file in the root of the project and add your environment variables as needed.
+
+```bash
+# Example environment variables
+NEXT_PUBLIC_API_URL=your_api_url_here
+```
+
+5. Start the development server:
 
 ```bash
 npm run dev
@@ -10,29 +98,86 @@ npm run dev
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+6. Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The following scripts are available in the project:
 
-## Learn More
+```bash
+npm run dev      # Start the development server
+npm run build    # Build the project for production
+npm run start    # Start the production server
+npm run lint     # Run linting
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/
+  ├─ _components/                     # Reusable UI components
+  │   ├── cards/                      # Card related components
+  │   ├── details/                    # Details related components
+  │   ├── footer/                     # Footer related components
+  │   ├── grids/                      # Grid related components
+  │   ├── modal/                      # Modal related components
+  │   ├── navigation/                 # Navigation related components
+  │   ├── skeleton/                   # Skeleton loading related components
+  │   ├── toast/                      # Toast notification related components
+  │   └── ui/                         # General UI components
+  ├─ _lib/                            # Utility functions and types
+  ├─ bookings/
+  │   ├── page.tsx                    # Bookings page
+  │   ├── RecentBookings.tsx          # Recent bookings component
+  │   └── UpcomingBookings.tsx        # Upcoming bookings component
+  ├─ comming-soon/
+  │   └── page.tsx                    # Coming soon page
+  ├─ docs/                            # Documentation
+  │   ├── AI_LOG.md                   # AI log documentation
+  │   └── SOURCES.md                  # Sources documentation
+  ├─ login/                           # Login page
+  │   └── page.tsx
+  ├─ profile/                         # Profile page
+  │   ├── edit/
+  │   │    ├── EditProfile.tsx
+  │   │    └── page.tsx
+  │   └── page.tsx
+  ├─ register/                        # Register page
+  │   └── page.tsx
+  ├─ venues/                          # Venues pages and components
+  │   ├── [venue_id]/
+  │   │    ├── page.tsx               # Individual venue page
+  │   ├── create/
+  │   │    ├── CreateVenue.tsx
+  │   │    └── page.tsx               # Create venue page
+  │   ├── edit/
+  │   │    └── [venue_id]/
+  │   │        ├── EditVenue.tsx
+  │   │        └── page.tsx           # Edit venue page
+  │   ├── page.tsx                    # Venues page
+  │   └── Venues.tsx
+public/                               # Static assets
+README.md                             # Project documentation
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## AI Usage
 
-## Deploy on Vercel
+You can find the AI usage documentation in the [AI log](/app/docs/AI_LOG.md).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
-Live site: [https://pe2-helene-syre.vercel.app/](https://pe2-helene-syre.vercel.app/)
+
+
+
+
+## Deploy
+
+The app is deployed on Vercel. You can find the deployment instructions and more details in the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying).
+
+---
+
+## Contact
+
+Helene Syre - [@syre_design](https://www.instagram.com/syre_design/) - syrehelene@gmail.com - [Linkedin](https://www.linkedin.com/in/helene-syre/) - [Portfolio](https://helenesyre.github.io/portfolio/#/)
