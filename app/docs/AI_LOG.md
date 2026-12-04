@@ -304,3 +304,22 @@ images: {
 3. Browser cache. Try a hard refresh (Cmd+Shift+R) or a private window.
 
 **After using AI:** I knew for a fact my deploy was successful and the branch was correct, so I focused on browser cache and DevTools. A hard refresh did not solve the problem, and I also checked incognito mode, but the styles were still missing. I then found out myself I just had forgotten to push the class name that I added to the calendar.
+
+---
+
+## Duplicate email ID in LoginForm
+
+**Tool used:** Claude Code (Claude Opus 5.5) in VS Code
+
+**Date:** 04 December 2026
+
+**Purpose:** When I tested the login page with the W3C Validator and WAVE, the Validator reported a duplicate ID `email` and WAVE reported 2 "Multiple form labels" errors. I couldn't see why, because `LoginForm` only has one email input. I was thinking mabye it could come from the footer, which also has an email input.
+
+**Outcome:**
+
+- Claude found that the duplicate came from the newsletter input in `Footer.tsx`, not the login form. The footer is part of the layout and renders on every page, and its input also had `id="email"`. On `/login` and `/register`, that gave two elements with the same ID.
+- It explained the WAVE error: a `<label htmlFor="email">` connects to the first element on the page with that ID. Since the footer input came first in the HTML, the login form's "Email" label was connected to the footer input, which already had an `aria-label`. That gave the footer input two labels and left the login email input without a proper label.
+- It changed the footer input to `id="newsletter-email"` and added `name="newsletter-email"`. `LoginForm` and `RegisterForm` didn't need any changes.
+- It pointed out that `LoginForm` and `RegisterForm` use the same `email` and `password` IDs, so they would also clash if both forms were ever rendered on the same page.
+
+**After using AI:** I renamed the ID on the footer's newsletter input so it no longer clashes with the email input in the login and register forms. The next step is to re-run the Validator and WAVE on `/login` and `/register` to confirm the duplicate ID and "Multiple form labels" errors are gone.

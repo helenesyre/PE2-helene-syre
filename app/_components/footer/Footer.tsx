@@ -35,7 +35,8 @@ export default function Footer() {
           >
             <input
               type="email"
-              id="email"
+              id="newsletter-email"
+              name="newsletter-email"
               autoComplete="email"
               placeholder="your@email.com"
               aria-label="Email address"
