@@ -122,12 +122,14 @@ export default function Venues() {
 
         {/* Dropdown filter */}
         <div className="mb-12 md:mb-0 w-full md:w-fit">
-          <label htmlFor="sort" className="sr-only">
-            Sort by
-          </label>
           <div className="relative w-full md:w-fit">
+            <label htmlFor="sort" className="sr-only">
+              Sort by
+            </label>
             <select
               onChange={handleSortChange}
+              id="sort"
+              aria-label="Sort venues"
               value={sortValue}
               className="w-full md:w-fit appearance-none bg-cloud-white-50 border border-cloud-white-600 rounded-md py-2 pl-4 pr-10 cursor-pointer focus:outline-none focus:ring-1 focus:ring-deep-forest-500"
             >
