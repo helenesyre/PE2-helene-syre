@@ -172,47 +172,22 @@ export function VenueDetailsImages({
           className="object-cover"
         />
       </div>
-      <div className="hidden lg:grid grid-cols-2 grid-rows-2 gap-6 h-40 lg:h-96">
-        <div className="relative rounded-2xl overflow-hidden">
-          <Image
-            src={mediaToDisplay[1]?.url ?? placeholderImage}
-            alt={mediaToDisplay[1]?.alt ?? placeholderAlt}
-            fill
-            quality={75}
-            sizes="(min-width: 768px) 25vw, 50vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="relative rounded-2xl overflow-hidden">
-          <Image
-            src={mediaToDisplay[2]?.url ?? placeholderImage}
-            alt={mediaToDisplay[2]?.alt ?? placeholderAlt}
-            fill
-            quality={75}
-            sizes="(min-width: 768px) 25vw, 50vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="relative rounded-2xl overflow-hidden">
-          <Image
-            src={mediaToDisplay[3]?.url ?? placeholderImage}
-            alt={mediaToDisplay[3]?.alt ?? placeholderAlt}
-            fill
-            quality={75}
-            sizes="(min-width: 768px) 25vw, 50vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="relative rounded-2xl overflow-hidden">
-          <Image
-            src={mediaToDisplay[4]?.url ?? placeholderImage}
-            alt={mediaToDisplay[4]?.alt ?? placeholderAlt}
-            fill
-            quality={75}
-            sizes="(min-width: 768px) 25vw, 50vw"
-            className="object-cover"
-          />
-        </div>
+      <div className="grid grid-cols-2 grid-rows-2 gap-6 h-80 lg:h-96">
+        {mediaToDisplay
+          .slice(1)
+          .slice(0, 4)
+          .map((media, index) => (
+            <div key={index} className="relative rounded-2xl overflow-hidden">
+              <Image
+                src={media?.url ?? placeholderImage}
+                alt={media?.alt ?? placeholderAlt}
+                fill
+                quality={75}
+                sizes="(min-width: 768px) 25vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          ))}
       </div>
     </section>
   );
