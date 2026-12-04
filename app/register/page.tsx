@@ -1,4 +1,11 @@
 import RegisterForm from "../_components/forms/RegisterForm";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Holidaze | Register",
+  description:
+    "Join Holidaze and create your account to discover amazing venues, manage your bookings and enjoy a seamless booking experience.",
+};
 
 export default function Register() {
   return (

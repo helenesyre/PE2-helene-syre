@@ -1,4 +1,11 @@
 import LoginForm from "../_components/forms/LoginForm";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Holidaze | Login",
+  description:
+    "Welcome back to Holidaze! Log in to your account to manage your profile, explore venues and access your personalized booking experience.",
+};
 
 export default function Login() {
   return (

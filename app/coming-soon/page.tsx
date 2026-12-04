@@ -1,5 +1,12 @@
 import Image from "next/image";
 import Button from "../_components/ui/Button";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Holidaze | Coming Soon",
+  description:
+    "This feature or page is coming soon. Stay tuned for updates and explore other sections of Holidaze in the meantime.",
+};
 
 export default function ComingSoon() {
   return (

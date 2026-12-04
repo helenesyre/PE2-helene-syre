@@ -1,5 +1,12 @@
 import UpcomingStays from "../_components/grids/UpcomingStays";
 import ProfileCard from "../_components/cards/ProfileCard";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Holidaze | Profile",
+  description:
+    "View and manage your profile, upcoming stays, and personal information on Holidaze. Get all the details of your bookings and account settings in one place.",
+};
 
 export default function Profile() {
   return (

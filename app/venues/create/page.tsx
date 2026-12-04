@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import CreateVenue from "./CreateVenue";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Holidaze | Create Venue",
+  description:
+    "Create and manage your venue on Holidaze. Add details, images, and descriptions to showcase your venue to potential guests.",
+};
 
 export default function CreateVenuePage() {
   return (

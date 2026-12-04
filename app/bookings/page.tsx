@@ -5,6 +5,13 @@ import RecentBookings from "./RecentBookings";
 import { CirclePlus } from "lucide-react";
 import Button from "../_components/ui/Button";
 import { Suspense } from "react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Holidaze | Bookings",
+  description:
+    "Manage your venues with Holidaze. Create, update and organize your venue listings, keep information up to date and manage your spaces with no problems.",
+};
 
 export default function Bookings() {
   return (

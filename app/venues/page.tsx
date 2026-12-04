@@ -1,4 +1,11 @@
 import Venues from "./Venues";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Holidaze | Venues",
+  description:
+    "Explore and discover amazing venues on Holidaze. Browse through a variety of options and find the perfect place for your stay.",
+};
 
 export default function VenuesPage() {
   return (

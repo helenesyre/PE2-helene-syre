@@ -5,7 +5,7 @@ import Button from "./_components/ui/Button";
 export const metadata: Metadata = {
   title: "Holidaze | Not Found",
   description:
-    "Discover and book unique venues with Holidaze. Explore a variety of event spaces and find the perfect location for your next meeting, celebration or special occasion.",
+    "Sorry, we couldn't find the page you're looking for. Return to Holidaze and discover unique venues for your next event or special occasion.",
 };
 
 export default function NotFound() {

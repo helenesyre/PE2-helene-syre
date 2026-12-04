@@ -1,5 +1,12 @@
 import Breadcrumb from "@/app/_components/ui/Breadcrumbs";
 import EditProfile from "./EditProfile";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Holidaze | Edit Profile",
+  description:
+    "Edit and manage your profile information on Holidaze. Update your picture, banner, and bio to keep your profile up to date.",
+};
 
 export default function EditProfilePage() {
   return (
