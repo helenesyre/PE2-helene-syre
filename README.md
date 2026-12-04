@@ -166,11 +166,32 @@ README.md                             # Project documentation
 
 You can find the AI usage documentation in the [AI log](/app/docs/AI_LOG.md).
 
+## Validate with online tools
 
+- [HTML Validator](https://validator.w3.org/)
+- [WAVE](https://chromewebstore.google.com/detail/wave-evaluation-tool/jbbplnpkjmmeebjpijfedlgcdilocofh?hl=en-GB&utm_source=ext_sidebar)
+- [Lighthouse](https://developers.google.com/web/tools/lighthouse)
 
+### Tests
 
+| Tests         | Description                                        |
+| ------------- | -------------------------------------------------- |
+| Manual tests  | User flows tested during and after development     |
+| Responsive    | Chrome DevTools                                    |
+| Browsers      | Chrome                                             |
+| Code          | ESLint and Prettier                                |
+| Accessibility | Validator and WAVE errors fixed, Lighthouse 90–100 |
 
+### Lighthouse results
 
+The Lighthouse results for the homepage on the deployed website (04 December 2026):
+
+| Page | Device  | Performance | Accessibility | Best Practices | SEO |
+| ---- | ------- | ----------: | ------------: | -------------: | --: |
+| Home | Desktop |         100 |           100 |            100 | 100 |
+| Home | Mobile  |          97 |           100 |            100 | 100 |
+
+The target of 90+ in Performance, Accessibility and SEO is met on desktop and mobile. All results are documented in the [Lighthouse audit](/app/docs/LIGHTHOUSE-RESULTS.md).
 
 ## Deploy
 
