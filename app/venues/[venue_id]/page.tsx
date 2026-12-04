@@ -1,6 +1,7 @@
 import VenueDetails from "@/app/_components/details/VenueDetails";
 import { Suspense } from "react";
 import { Metadata } from "next";
+import VenueDetailsSkeleton from "@/app/_components/skeleton/VenueDetailsSkeleton";
 
 export const metadata: Metadata = {
   title: "Holidaze | Venue Details",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function VenueDetailsPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<VenueDetailsSkeleton />}>
       <VenueDetails />
     </Suspense>
   );
