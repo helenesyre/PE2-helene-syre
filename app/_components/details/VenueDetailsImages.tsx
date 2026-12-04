@@ -40,6 +40,7 @@ export function VenueDetailsImages({
             alt={mediaToDisplay[0]?.alt ?? placeholderAlt}
             fill
             loading="eager"
+            preload={true}
             fetchPriority="high"
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover"
@@ -59,6 +60,7 @@ export function VenueDetailsImages({
             alt={mediaToDisplay[0]?.alt ?? placeholderAlt}
             fill
             loading="eager"
+            preload={true}
             fetchPriority="high"
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover"
@@ -91,6 +93,7 @@ export function VenueDetailsImages({
             alt={mediaToDisplay[0]?.alt ?? placeholderAlt}
             fill
             loading="eager"
+            preload={true}
             fetchPriority="high"
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover"
@@ -123,6 +126,7 @@ export function VenueDetailsImages({
             alt={mediaToDisplay[0]?.alt ?? placeholderAlt}
             fill
             loading="eager"
+            preload={true}
             fetchPriority="high"
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover"
@@ -154,6 +158,7 @@ export function VenueDetailsImages({
           alt={venueData.media[0]?.alt ?? placeholderAlt}
           fill
           loading="eager"
+          preload={true}
           fetchPriority="high"
           sizes="(min-width: 768px) 50vw, 100vw"
           className="object-cover"
