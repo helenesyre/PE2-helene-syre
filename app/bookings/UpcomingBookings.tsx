@@ -17,9 +17,6 @@ export default function UpcomingBookings() {
       getVenuesByProfile(authData?.name || "", authData?.accessToken || ""),
   });
 
-  const today = new Date();
-  const tomorrow = new Date(today.getTime() + 86400000);
-
   if (isPending) {
     return <BookingsListSkeleton />;
   }
@@ -30,15 +27,13 @@ export default function UpcomingBookings() {
   // Get upcoming bookings starting from tomorrow
   const upcomingBookingsArray: BookingsResponseData[] = [
     ...data?.data.flatMap((venue) => {
-      return venue.bookings
-        ?.filter((booking) => new Date(booking.dateFrom) >= tomorrow)
-        .sort(function (a: BookingsResponseData, b: BookingsResponseData) {
-          return (
-            new Date(a.dateFrom).getTime() - new Date(b.dateFrom).getTime()
-          );
-        });
+      return venue.bookings?.filter(
+        (booking) => new Date(booking.dateFrom) > new Date(),
+      );
     }),
-  ];
+  ].sort(
+    (a, b) => new Date(a.dateFrom).getTime() - new Date(b.dateFrom).getTime(),
+  );
 
   // Helper function to get the venue for a given booking
   function getBookingVenue(bookingId: string) {
