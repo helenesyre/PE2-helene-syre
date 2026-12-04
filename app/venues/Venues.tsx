@@ -106,6 +106,7 @@ export default function Venues() {
             />
             <button
               type="submit"
+              aria-label="Search for venues"
               className="absolute right-6 top-1/2 transform -translate-y-1/2 w-fit text-deep-forest-300 cursor-pointer hover:text-deep-forest-500 transition-all duration-300"
             >
               <Search size={20} strokeWidth={2} className="shrink-0" />
