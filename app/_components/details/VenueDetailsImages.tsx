@@ -40,6 +40,7 @@ export function VenueDetailsImages({
             alt={mediaToDisplay[0]?.alt ?? placeholderAlt}
             fill
             loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover"
           />
@@ -58,6 +59,7 @@ export function VenueDetailsImages({
             alt={mediaToDisplay[0]?.alt ?? placeholderAlt}
             fill
             loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover"
           />
@@ -89,6 +91,7 @@ export function VenueDetailsImages({
             alt={mediaToDisplay[0]?.alt ?? placeholderAlt}
             fill
             loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover"
           />
@@ -120,6 +123,7 @@ export function VenueDetailsImages({
             alt={mediaToDisplay[0]?.alt ?? placeholderAlt}
             fill
             loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover"
           />
@@ -141,37 +145,7 @@ export function VenueDetailsImages({
     );
   }
 
-  // 5 images
-  if (mediaToDisplay.length === 5) {
-    return (
-      <section className="grid gap-6 lg:grid-cols-2">
-        <div className="relative w-full h-64 lg:h-96 rounded-2xl overflow-hidden">
-          <Image
-            src={mediaToDisplay[0]?.url ?? placeholderImage}
-            alt={mediaToDisplay[0]?.alt ?? placeholderAlt}
-            fill
-            loading="eager"
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="grid grid-cols-2 grid-rows-2 gap-6 h-80 lg:h-96">
-          {mediaToDisplay.slice(1).map((media, index) => (
-            <div key={index} className="relative rounded-2xl overflow-hidden">
-              <Image
-                src={media?.url ?? placeholderImage}
-                alt={media?.alt ?? placeholderAlt}
-                fill
-                sizes="(min-width: 768px) 25vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          ))}
-        </div>
-      </section>
-    );
-  }
-
+  // max 5 images
   return (
     <section className="grid gap-6 lg:grid-cols-2">
       <div className="relative w-full h-64 lg:h-96 rounded-2xl overflow-hidden">
@@ -180,6 +154,7 @@ export function VenueDetailsImages({
           alt={venueData.media[0]?.alt ?? placeholderAlt}
           fill
           loading="eager"
+          fetchPriority="high"
           sizes="(min-width: 768px) 50vw, 100vw"
           className="object-cover"
         />
