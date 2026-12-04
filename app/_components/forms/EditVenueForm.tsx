@@ -291,6 +291,7 @@ export default function EditVenueForm({
                 <button
                   type="button"
                   onClick={() => handleRemoveImage(index)}
+                  aria-label="Remove image"
                   className="absolute top-3 right-3 bg-red-800 text-white rounded-full z-10 w-7 h-7 flex items-center justify-center cursor-pointer"
                 >
                   <X size={14} />
