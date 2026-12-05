@@ -44,7 +44,7 @@ export default function ProfileCard() {
       <div className="relative w-full h-44 md:h-60 lg:h-72 overflow-hidden transition-all duration-300">
         <Image
           src={profileData?.data?.banner.url || "/images/users/banner.jpg"}
-          alt="..."
+          alt="User banner"
           fill
           loading="eager"
           sizes="(min-width: 768px) 50vw, 100vw"
@@ -57,7 +57,7 @@ export default function ProfileCard() {
           <div className="relative aspect-square w-28 h-28 rounded-full overflow-hidden">
             <Image
               src={profileData?.data?.avatar.url || "/images/users/avatar.jpg"}
-              alt="..."
+              alt="User avatar"
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"

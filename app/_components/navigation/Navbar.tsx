@@ -153,7 +153,7 @@ export default function Navbar() {
             <Link href={"/profile"}>
               <Image
                 src={data?.avatar?.url ?? "/public/images/users/avatar.jpg"}
-                alt={data?.avatar?.alt ?? ""}
+                alt={data?.avatar?.alt ?? "User avatar"}
                 width={36}
                 height={36}
                 className={`rounded-full object-cover aspect-square border ${pathname === "/" ? "border-cloud-white-500" : "border-deep-forest-500"}`}
